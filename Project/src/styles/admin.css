@@ -9,7 +9,6 @@
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
-
   padding: 16px;
   margin-bottom: 12px;
 }
@@ -18,7 +17,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   margin-bottom: 10px;
 }
 
@@ -30,10 +28,8 @@
   border: none;
   background: #dc2626;
   color: white;
-
   padding: 6px 12px;
   border-radius: 6px;
-
   cursor: pointer;
 }
 
@@ -45,40 +41,32 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-
   margin-top: 15px;
 }
 
 .employee-card {
   background: #2563eb;
   color: white;
-
   padding: 8px 12px;
   border-radius: 8px;
 }
 
 .close-btn {
   margin-top: 20px;
-
   background: #475569;
   color: white;
-
   border: none;
   padding: 10px 16px;
   border-radius: 8px;
-
   cursor: pointer;
 }
 
 .add-btn {
   margin-top: 15px;
-
   background: #16a34a;
   color: white;
-
   border: none;
   border-radius: 8px;
-
   padding: 10px 16px;
   cursor: pointer;
 }
@@ -89,13 +77,10 @@
 
 .add-shift-form {
   margin-top: 20px;
-
   display: flex;
   flex-direction: column;
   gap: 10px;
-
   padding: 15px;
-
   background: #f8fafc;
   border-radius: 10px;
 }
@@ -116,10 +101,8 @@
 .save-btn {
   background: #2563eb;
   color: white;
-
   border: none;
   border-radius: 8px;
-
   padding: 10px;
   cursor: pointer;
 }

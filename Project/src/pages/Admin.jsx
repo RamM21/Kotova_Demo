@@ -12,8 +12,11 @@ export default function Admin() {
     new Date()
   );
 
-  const [selectedDate, setSelectedDate] =
-    useState(null);
+  const [selectedDate, setSelectedDate] = useState(null);
+
+  const [shifts, setShifts] = useState(
+    data.calendar
+  );
 
   return (
     <div className="calendar-container">
@@ -24,13 +27,16 @@ export default function Admin() {
 
       <AdminCalendarGrid
         currentDate={currentDate}
-        shifts={data.calendar}
+        shifts={shifts}
+        setShifts={setShifts}
         setSelectedDate={setSelectedDate}
       />
 
       <DayDetailsModal
         selectedDate={selectedDate}
         setSelectedDate={setSelectedDate}
+        shifts={shifts}
+        setShifts={setShifts}
       />
     </div>
   );

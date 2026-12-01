@@ -1,6 +1,7 @@
 export default function AdminCalendarGrid({
   currentDate,
   shifts,
+  setShifts,
   setSelectedDate,
 }) {
   const year = currentDate.getFullYear();
@@ -30,9 +31,7 @@ export default function AdminCalendarGrid({
 
   let startOffset = firstDay.getDay() - 1;
 
-  if (startOffset < 0) {
-    startOffset = 6;
-  }
+  if (startOffset < 0) startOffset = 6;
 
   const prevMonthDays = new Date(
     year,
@@ -42,7 +41,6 @@ export default function AdminCalendarGrid({
 
   const cells = [];
 
-  // Edellisen kuukauden päivät
   for (let i = startOffset; i > 0; i--) {
     cells.push({
       day: prevMonthDays - i + 1,
@@ -50,7 +48,6 @@ export default function AdminCalendarGrid({
     });
   }
 
-  // Nykyinen kuukausi
   for (
     let day = 1;
     day <= daysInMonth;
@@ -62,7 +59,6 @@ export default function AdminCalendarGrid({
     });
   }
 
-  // Täytetään 6 viikkoa
   while (cells.length < 42) {
     cells.push({
       day:
@@ -74,89 +70,88 @@ export default function AdminCalendarGrid({
     });
   }
 
-  const today = new Date();
+  const removeShift = (id) => {
+  setShifts((prev) =>
+    prev.filter((shift) => shift.id !== id)
+  );
+};
 
   return (
-    <>
-      <div className="weekdays">
-        {weekdays.map((day) => (
+  <>
+    <div className="weekdays">
+      {weekdays.map((day) => (
+        <div
+          key={day}
+          className="weekday"
+        >
+          {day}
+        </div>
+      ))}
+    </div>
+
+    <div className="calendar-grid">
+      {cells.map((cell, index) => {
+        let dayShifts = [];
+        let dateString = "";
+
+        if (cell.currentMonth) {
+          dateString = `${year}-${String(
+            month + 1
+          ).padStart(2, "0")}-${String(
+            cell.day
+          ).padStart(2, "0")}`;
+
+          dayShifts = shifts.filter(
+            (shift) =>
+              shift.date === dateString
+          );
+        }
+
+        return (
           <div
-            key={day}
-            className="weekday"
-          >
-            {day}
-          </div>
-        ))}
-      </div>
-
-      <div className="calendar-grid">
-        {cells.map((cell, index) => {
-          let dayShifts = [];
-          let dateString = null;
-
-          if (cell.currentMonth) {
-            dateString =
-              `${year}-${String(
-                month + 1
-              ).padStart(2, "0")}-${String(
-                cell.day
-              ).padStart(2, "0")}`;
-
-            dayShifts = shifts.filter(
-              (shift) =>
-                shift.date === dateString
-            );
-          }
-
-          const isToday =
-            cell.currentMonth &&
-            today.getDate() === cell.day &&
-            today.getMonth() === month &&
-            today.getFullYear() === year;
-
-          return (
-            <div
-              key={index}
-              className={`calendar-day ${
-                !cell.currentMonth
-                  ? "outside-month"
-                  : ""
-              } ${isToday ? "today" : ""}`}
-              onClick={() =>
-                cell.currentMonth &&
-                setSelectedDate(dateString)
+            key={index}
+            className={`calendar-day ${
+              !cell.currentMonth
+                ? "outside-month"
+                : ""
+            }`}
+            onClick={() => {
+              if (cell.currentMonth) {
+                setSelectedDate(dateString);
               }
-            >
-              <div className="day-number">
-                {cell.day}
-              </div>
+            }}
+          >
+            <div className="day-number">
+              {cell.day}
+            </div>
 
-              {dayShifts.length > 0 && (
-                <div className="shift-count">
-                  {dayShifts.length} vuoroa
-                </div>
-              )}
-
-              {dayShifts
-                .slice(0, 2)
-                .map((shift) => (
-                  <div
-                    key={shift.id}
-                    className="shift-card"
-                  >
+            {dayShifts
+              .slice(0, 3)
+              .map((shift) => (
+                <div
+                  key={shift.id}
+                  className="shift-row"
+                >
+                  <div>
                     {shift.name}
                   </div>
-                ))}
-
-              {dayShifts.length > 2 && (
-                <div className="more-shifts">
-                  +{dayShifts.length - 2} lisää
+                  <div>
+                    {shift.hours}
+                  </div>
                 </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </>
-  );
+              ))}
+
+            {dayShifts.length > 3 && (
+              <div className="more-shifts">
+                +
+                {dayShifts.length - 3}
+                {" "}lisää
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  </>
+);
 }

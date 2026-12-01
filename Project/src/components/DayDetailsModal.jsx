@@ -4,20 +4,80 @@ import data from "../assets/data.json";
 export default function DayDetailsModal({
   selectedDate,
   setSelectedDate,
+  shifts,
+  setShifts,
 }) {
   if (!selectedDate) return null;
+
+  const [employeeId, setEmployeeId] =
+  useState("");
+
+  const [address, setAddress] =
+    useState("");
+
+  const [notes, setNotes] =
+    useState("");
 
   const [showAddForm, setShowAddForm] =
   useState(false);
 
-  const dayShifts = data.calendar.filter(
+  const [startTime, setStartTime] =
+  useState("");
+
+  const [endTime, setEndTime] =
+    useState("");
+
+  const dayShifts = shifts.filter(
     (shift) => shift.date === selectedDate
   );
 
   const handleDelete = (shiftId) => {
-    alert(
-      `Poista vuoro ${shiftId}\n(Toteutetaan myöhemmin JSON-päivitys)`
+    setShifts((prev) =>
+      prev.filter(
+        (shift) => shift.id !== shiftId
+      )
     );
+  };
+
+  const handleAddShift = () => {
+    const employee =
+      data.users.find(
+        (user) =>
+          user.id === Number(employeeId)
+      );
+
+    if (
+      !employee ||
+      !startTime ||
+      !endTime ||
+      !address
+    ) {
+      alert("Täytä kaikki pakolliset tiedot");
+      return;
+    }
+
+
+    const newShift = {
+      id: Date.now().toString(),
+      date: selectedDate,
+      name: employee.name,
+      user_id: employee.id,
+      address,
+      hours: `${startTime}-${endTime}`,
+      notes,
+    };
+
+    setShifts((prev) => [
+      ...prev,
+      newShift,
+    ]);
+
+    setEmployeeId("");
+    setAddress("");
+    setNotes("");
+    setStartTime("");
+    setEndTime("");
+    setShowAddForm(false);
   };
 
   return (
@@ -43,10 +103,11 @@ export default function DayDetailsModal({
             className="admin-shift-card"
           >
             <div className="shift-header">
-              <strong>
+              <p>
+                <strong>Työntekijä:</strong>
+                {" "}
                 {shift.name}
-              </strong>
-
+              </p>
               <button
                 className="delete-btn"
                 onClick={() =>
@@ -76,21 +137,6 @@ export default function DayDetailsModal({
           </div>
         ))}
 
-        <h3>Työntekijät</h3>
-
-        <div className="employee-list">
-          {data.users
-            .filter(user => user.role === "employee")
-            .map(user => (
-              <div
-                key={user.id}
-                className="employee-card"
-              >
-                {user.name}
-              </div>
-            ))}
-        </div>
-
         <button
           className="add-btn"
           onClick={() =>
@@ -99,6 +145,73 @@ export default function DayDetailsModal({
         >
           + Lisää vuoro
         </button>
+        {showAddForm && (
+          <div className="add-shift-form">
+            <h3>Uusi työvuoro</h3>
+
+            <select
+              value={employeeId}
+              onChange={(e) =>
+                setEmployeeId(e.target.value)
+              }
+            >
+              <option value="" disabled>
+                Valitse työntekijä
+              </option>
+
+              {data.users
+                .filter(
+                  (user) => user.role === "employee"
+                )
+                .map((user) => (
+                  <option
+                    key={user.id}
+                    value={user.id}
+                  >
+                    {user.name}
+                  </option>
+                ))}
+            </select>
+            <div>Aloitus</div>
+            <input
+              type="time"
+              value={startTime}
+              onChange={(e) =>
+                setStartTime(e.target.value)
+              }
+            />
+            <div>Lopetus</div>
+            <input
+              type="time"
+              value={endTime}
+              onChange={(e) =>
+                setEndTime(e.target.value)
+              }
+            />
+            <div>Osoite</div>
+            <input
+              type="text"
+              value={address}
+              onChange={(e) =>
+                setAddress(e.target.value)
+              }
+            />
+            <div>Lisätiedot</div>
+            <textarea
+              value={notes}
+              onChange={(e) =>
+                setNotes(e.target.value)
+              }
+            />
+
+            <button
+              className="save-btn"
+              onClick={handleAddShift}
+            >
+              Tallenna
+            </button>
+          </div>
+        )}
         <button
           className="close-btn"
           onClick={() =>
@@ -107,6 +220,7 @@ export default function DayDetailsModal({
         >
           Sulje
         </button>
+        
       </div>
     </div>
   );
