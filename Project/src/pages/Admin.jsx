@@ -1,18 +1,37 @@
+import { useState } from "react";
 import data from "../assets/data.json";
+
+import CalendarHeader from "../components/CalendarHeader";
+import AdminCalendarGrid from "../components/AdminCalendarGrid";
+import DayDetailsModal from "../components/DayDetailsModal";
+
 import "../styles/admin.css";
 
 export default function Admin() {
+  const [currentDate, setCurrentDate] = useState(
+    new Date()
+  );
+
+  const [selectedDate, setSelectedDate] =
+    useState(null);
+
   return (
-    <div className="admin-container">
-      <h1>Admin Dashboard</h1>
+    <div className="calendar-container">
+      <CalendarHeader
+        currentDate={currentDate}
+        setCurrentDate={setCurrentDate}
+      />
 
-      <div className="admin-card">
-        Käyttäjiä: {data.users.length}
-      </div>
+      <AdminCalendarGrid
+        currentDate={currentDate}
+        shifts={data.calendar}
+        setSelectedDate={setSelectedDate}
+      />
 
-      <div className="admin-card">
-        Työvuoroja: {data.calendar.length}
-      </div>
+      <DayDetailsModal
+        selectedDate={selectedDate}
+        setSelectedDate={setSelectedDate}
+      />
     </div>
   );
 }

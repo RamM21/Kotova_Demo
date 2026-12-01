@@ -1,0 +1,129 @@
+.admin-modal {
+  width: 700px;
+  max-width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.admin-shift-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.shift-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 10px;
+}
+
+.shift-body p {
+  margin: 6px 0;
+}
+
+.delete-btn {
+  border: none;
+  background: #dc2626;
+  color: white;
+
+  padding: 6px 12px;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+.employee-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 15px;
+}
+
+.employee-card {
+  background: #2563eb;
+  color: white;
+
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.close-btn {
+  margin-top: 20px;
+
+  background: #475569;
+  color: white;
+
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.add-btn {
+  margin-top: 15px;
+
+  background: #16a34a;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #15803d;
+}
+
+.add-shift-form {
+  margin-top: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 15px;
+
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.add-shift-form select,
+.add-shift-form input,
+.add-shift-form textarea {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.add-shift-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.save-btn {
+  background: #2563eb;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  padding: 10px;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: #1d4ed8;
+}
