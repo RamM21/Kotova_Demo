@@ -1,15 +1,11 @@
-.admin-modal {
-  width: 700px;
-  max-width: 90%;
-  max-height: 85vh;
-  overflow-y: auto;
-}
+
+/* Admin-vuorokortit */
 
 .admin-shift-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
-  padding: 16px;
+  padding: 14px;
   margin-bottom: 12px;
 }
 
@@ -17,80 +13,127 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   margin-bottom: 10px;
 }
+
+.shift-header p {
+  margin: 0;
+}
+
+.shift-header > div {
+  display: flex;
+  gap: 8px;
+}
+
+/* Vuorokortin tiedot */
 
 .shift-body p {
   margin: 6px 0;
 }
 
-.delete-btn {
+/* Lisää vuoro */
+
+.add-btn {
+  background: #2563eb;
+  color: white;
   border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+.add-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Tallenna */
+
+.save-btn {
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+.save-btn:hover {
+  background: #15803d;
+}
+
+/* Poista */
+
+.delete-btn {
   background: #dc2626;
   color: white;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
 }
 
 .delete-btn:hover {
   background: #b91c1c;
 }
 
-.employee-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 15px;
+/* Vaihda työntekijä */
+
+.change-btn {
+  background: #f59e0b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
 }
 
-.employee-card {
-  background: #2563eb;
-  color: white;
-  padding: 8px 12px;
-  border-radius: 8px;
+.change-btn:hover {
+  background: #d97706;
 }
+
+/* Sulje */
 
 .close-btn {
-  margin-top: 20px;
+  background: #64748b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+.close-btn:hover {
   background: #475569;
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
-  cursor: pointer;
 }
 
-.add-btn {
-  margin-top: 15px;
-  background: #16a34a;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 16px;
-  cursor: pointer;
-}
+/* Lomakkeet */
 
-.add-btn:hover {
-  background: #15803d;
-}
-
-.add-shift-form {
+.add-shift-form,
+.change-modal {
   margin-top: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 15px;
-  background: #f8fafc;
+  padding: 16px;
   border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.add-shift-form h3,
+.change-modal h3 {
+  margin-top: 0;
 }
 
 .add-shift-form select,
 .add-shift-form input,
-.add-shift-form textarea {
+.add-shift-form textarea,
+.change-modal select {
+  width: 100%;
   padding: 10px;
+  margin-top: 4px;
+  margin-bottom: 12px;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: 8px;
+  box-sizing: border-box;
 }
 
 .add-shift-form textarea {
@@ -98,15 +141,11 @@
   resize: vertical;
 }
 
-.save-btn {
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 10px;
-  cursor: pointer;
-}
+/* Modal suuremmaksi adminille */
 
-.save-btn:hover {
-  background: #1d4ed8;
+.admin-modal {
+  width: 700px;
+  max-width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
 }

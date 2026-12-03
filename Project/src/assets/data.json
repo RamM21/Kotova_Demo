@@ -15,6 +15,22 @@
       "name": "Maija Mallikas",
       "role": "employee",
       "puh":2233445566
+    },
+    {
+      "id": 3,
+      "email": "employee2",
+      "password": "test234",
+      "name": "testi henkilö2",
+      "role": "employee",
+      "puh":2233445566
+    },
+    {
+      "id": 4,
+      "email": "employee3",
+      "password": "test345",
+      "name": "testi henkilö3",
+      "role": "employee",
+      "puh":2233445566
     }
   ],
   "calendar":[

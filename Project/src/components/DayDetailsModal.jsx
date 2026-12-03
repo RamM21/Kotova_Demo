@@ -10,7 +10,7 @@ export default function DayDetailsModal({
   if (!selectedDate) return null;
 
   const [employeeId, setEmployeeId] =
-  useState("");
+    useState("");
 
   const [address, setAddress] =
     useState("");
@@ -19,17 +19,58 @@ export default function DayDetailsModal({
     useState("");
 
   const [showAddForm, setShowAddForm] =
-  useState(false);
+    useState(false);
 
   const [startTime, setStartTime] =
-  useState("");
+    useState("");
 
   const [endTime, setEndTime] =
+    useState("");
+
+  const [showChangeModal,
+    setShowChangeModal] =
+    useState(false);
+
+  const [selectedShiftForChange,
+    setSelectedShiftForChange] =
+    useState(null);
+
+  const [newEmployeeId,
+    setNewEmployeeId] =
     useState("");
 
   const dayShifts = shifts.filter(
     (shift) => shift.date === selectedDate
   );
+
+  const getMonthlyHours = (userId) => {
+    const selectedMonth =
+      selectedDate.slice(0, 7); // esim. "2026-12"
+
+    return shifts
+      .filter(
+        (shift) =>
+          shift.user_id === userId &&
+          shift.date.startsWith(selectedMonth)
+      )
+      .reduce((total, shift) => {
+        const [start, end] =
+          shift.hours.split("-");
+
+        const startDate =
+          new Date(`2000-01-01 ${start}`);
+
+        const endDate =
+          new Date(`2000-01-01 ${end}`);
+
+        return (
+          total +
+          (endDate - startDate) /
+            (1000 * 60 * 60)
+        );
+      }, 0)
+      .toFixed(1);
+  };
 
   const handleDelete = (shiftId) => {
     setShifts((prev) =>
@@ -56,7 +97,6 @@ export default function DayDetailsModal({
       return;
     }
 
-
     const newShift = {
       id: Date.now().toString(),
       date: selectedDate,
@@ -80,6 +120,40 @@ export default function DayDetailsModal({
     setShowAddForm(false);
   };
 
+  const handleChangeEmployee = () => {
+    const employee =
+      data.users.find(
+        (user) =>
+          user.id === Number(newEmployeeId)
+      );
+
+    if (!employee) {
+      alert("Valitse työntekijä");
+      return;
+    }
+
+    setShifts((prev) =>
+      prev.map((shift) => {
+        if (
+          shift.id ===
+          selectedShiftForChange.id
+        ) {
+          return {
+            ...shift,
+            user_id: employee.id,
+            name: employee.name,
+          };
+        }
+
+        return shift;
+      })
+    );
+
+    setShowChangeModal(false);
+    setSelectedShiftForChange(null);
+    setNewEmployeeId("");
+  };
+
   return (
     <div
       className="modal-overlay"
@@ -87,7 +161,9 @@ export default function DayDetailsModal({
     >
       <div
         className="modal-content admin-modal"
-        onClick={(e) => e.stopPropagation()}
+        onClick={(e) =>
+          e.stopPropagation()
+        }
       >
         <h2>{selectedDate}</h2>
 
@@ -104,18 +180,39 @@ export default function DayDetailsModal({
           >
             <div className="shift-header">
               <p>
-                <strong>Työntekijä:</strong>
-                {" "}
+                <strong>
+                  Työntekijä:
+                </strong>{" "}
                 {shift.name}
               </p>
-              <button
-                className="delete-btn"
-                onClick={() =>
-                  handleDelete(shift.id)
-                }
+
+              <div
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                }}
               >
-                Poista
-              </button>
+                <button
+                  className="change-btn"
+                  onClick={() => {
+                    setSelectedShiftForChange(
+                      shift
+                    );
+                    setShowChangeModal(true);
+                  }}
+                >
+                  Vaihda työntekijä
+                </button>
+
+                <button
+                  className="delete-btn"
+                  onClick={() =>
+                    handleDelete(shift.id)
+                  }
+                >
+                  Poista
+                </button>
+              </div>
             </div>
 
             <div className="shift-body">
@@ -130,7 +227,9 @@ export default function DayDetailsModal({
               </p>
 
               <p>
-                <strong>Huomioitavaa:</strong>{" "}
+                <strong>
+                  Huomioitavaa:
+                </strong>{" "}
                 {shift.notes}
               </p>
             </div>
@@ -145,6 +244,7 @@ export default function DayDetailsModal({
         >
           + Lisää vuoro
         </button>
+
         {showAddForm && (
           <div className="add-shift-form">
             <h3>Uusi työvuoro</h3>
@@ -152,55 +252,78 @@ export default function DayDetailsModal({
             <select
               value={employeeId}
               onChange={(e) =>
-                setEmployeeId(e.target.value)
+                setEmployeeId(
+                  e.target.value
+                )
               }
             >
-              <option value="" disabled>
+              <option
+                value=""
+                disabled
+              >
                 Valitse työntekijä
               </option>
 
               {data.users
                 .filter(
-                  (user) => user.role === "employee"
+                  (user) =>
+                    user.role ===
+                    "employee"
                 )
                 .map((user) => (
                   <option
                     key={user.id}
                     value={user.id}
                   >
-                    {user.name}
+                    {user.name} (
+                    {getMonthlyHours(
+                      user.id
+                    )}
+                    h/kk)
                   </option>
                 ))}
             </select>
+
             <div>Aloitus</div>
             <input
               type="time"
               value={startTime}
               onChange={(e) =>
-                setStartTime(e.target.value)
+                setStartTime(
+                  e.target.value
+                )
               }
             />
+
             <div>Lopetus</div>
             <input
               type="time"
               value={endTime}
               onChange={(e) =>
-                setEndTime(e.target.value)
+                setEndTime(
+                  e.target.value
+                )
               }
             />
+
             <div>Osoite</div>
             <input
               type="text"
               value={address}
               onChange={(e) =>
-                setAddress(e.target.value)
+                setAddress(
+                  e.target.value
+                )
               }
             />
+
             <div>Lisätiedot</div>
             <textarea
               value={notes}
               onChange={(e) =>
-                setNotes(e.target.value)
+                setNotes(
+                  e.target.value
+                )
               }
             />
 
@@ -212,6 +335,69 @@ export default function DayDetailsModal({
             </button>
           </div>
         )}
+
+        {showChangeModal &&
+          selectedShiftForChange && (
+            <div className="change-modal">
+              <h3>
+                Vaihda työntekijä
+              </h3>
+
+              <p>
+                Nykyinen:
+                {" "}
+                <strong>
+                  {
+                    selectedShiftForChange.name
+                  }
+                </strong>
+              </p>
+
+              <select
+                value={newEmployeeId}
+                onChange={(e) =>
+                  setNewEmployeeId(
+                    e.target.value
+                  )
+                }
+              >
+                <option value="">
+                  Valitse työntekijä
+                </option>
+
+                {data.users
+                  .filter(
+                    (user) =>
+                      user.role ===
+                        "employee" &&
+                      user.id !==
+                        selectedShiftForChange.user_id
+                  )
+                  .map((user) => (
+                    <option
+                      key={user.id}
+                      value={user.id}
+                    >
+                      {user.name} (
+                      {getMonthlyHours(
+                        user.id
+                      )}
+                      h/kk)
+                    </option>
+                  ))}
+              </select>
+
+              <button
+                className="save-btn"
+                onClick={
+                  handleChangeEmployee
+                }
+              >
+                Vahvista vaihto
+              </button>
+            </div>
+          )}
+
         <button
           className="close-btn"
           onClick={() =>
@@ -220,7 +406,6 @@ export default function DayDetailsModal({
         >
           Sulje
         </button>
-        
       </div>
     </div>
   );
