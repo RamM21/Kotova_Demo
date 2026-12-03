@@ -2,6 +2,7 @@ export default function ShiftModal({
   selectedShift,
   setSelectedShift,
 }) {
+  //Työvuoron lisäyksen sivu tarvittavilla tiedoilla
   if (!selectedShift) return null;
 
   return (

@@ -4,11 +4,14 @@ import data from "../assets/data.json";
 import "../styles/main.css";
 
 export default function LoginForm() {
+
+  //Tarvittavat state ja uudelleen ohjaus sisäänkirjautumis sivulla
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  //Kirjautumisen käsittely
   const handleLogin = (e) => {
     e.preventDefault();
 

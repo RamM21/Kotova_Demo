@@ -4,6 +4,8 @@ export default function AdminCalendarGrid({
   setShifts,
   setSelectedDate,
 }) {
+
+  //Tehdään kalenteri näkymään tarvittavat tiedot
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
 
@@ -70,14 +72,9 @@ export default function AdminCalendarGrid({
     });
   }
 
-  const removeShift = (id) => {
-  setShifts((prev) =>
-    prev.filter((shift) => shift.id !== id)
-  );
-};
-
   return (
   <>
+    {/*Lisätään viikon päivät kalenteriin*/}
     <div className="weekdays">
       {weekdays.map((day) => (
         <div
@@ -88,7 +85,7 @@ export default function AdminCalendarGrid({
         </div>
       ))}
     </div>
-
+    {/*Luodaan kalenterimainen grid oikeilla tiedoilla*/}
     <div className="calendar-grid">
       {cells.map((cell, index) => {
         let dayShifts = [];
@@ -106,7 +103,7 @@ export default function AdminCalendarGrid({
               shift.date === dateString
           );
         }
-
+        //Luodaan päivä ja näytetään vuoron tiedot jos päivälle lisätty vuoroja
         return (
           <div
             key={index}

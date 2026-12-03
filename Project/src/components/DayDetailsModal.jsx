@@ -7,6 +7,7 @@ export default function DayDetailsModal({
   shifts,
   setShifts,
 }) {
+  //tehdään tarvittavat tiedot state tilaan
   if (!selectedDate) return null;
 
   const [employeeId, setEmployeeId] =
@@ -39,13 +40,15 @@ export default function DayDetailsModal({
     setNewEmployeeId] =
     useState("");
 
+  //Haetaan päivän vuorojen tiedot
   const dayShifts = shifts.filter(
     (shift) => shift.date === selectedDate
   );
 
+  //Vuoroa vaihdettaessa näytetään työntekijöiden kuukausi tunnit
   const getMonthlyHours = (userId) => {
     const selectedMonth =
-      selectedDate.slice(0, 7); // esim. "2026-12"
+      selectedDate.slice(0, 7);
 
     return shifts
       .filter(
@@ -72,6 +75,7 @@ export default function DayDetailsModal({
       .toFixed(1);
   };
 
+  //Vuoron poistamisen käsittely
   const handleDelete = (shiftId) => {
     setShifts((prev) =>
       prev.filter(
@@ -80,6 +84,7 @@ export default function DayDetailsModal({
     );
   };
 
+  //Vuoron lisäämisen käsittely
   const handleAddShift = () => {
     const employee =
       data.users.find(
@@ -120,6 +125,7 @@ export default function DayDetailsModal({
     setShowAddForm(false);
   };
 
+  //Vuoron työntekijän vaihdon käsittely
   const handleChangeEmployee = () => {
     const employee =
       data.users.find(

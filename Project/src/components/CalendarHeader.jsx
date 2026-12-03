@@ -2,6 +2,7 @@ export default function CalendarHeader({
   currentDate,
   setCurrentDate,
 }) {
+  //Tehdään kalenteri näkymään tarvittavat tiedot
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
 
@@ -20,12 +21,13 @@ export default function CalendarHeader({
     "Joulukuu",
   ];
 
+  //Funktio muuttamaan viimekuukauden näkymään
   const previousMonth = () => {
     setCurrentDate(
       new Date(year, month - 1, 1)
     );
   };
-
+  //Funktio muuttamaan seuraavan kuukauden näkymään
   const nextMonth = () => {
     setCurrentDate(
       new Date(year, month + 1, 1)

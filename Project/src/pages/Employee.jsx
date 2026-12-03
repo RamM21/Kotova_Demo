@@ -7,6 +7,7 @@ import ShiftModal from "../components/ShiftModal";
 
 import "../styles/employee.css";
 
+//Employee sivu joka näyttää työntekijän vuoron tiedot kalenterimaisessa sivussa
 export default function Employee() {
   const userId = parseInt(
     localStorage.getItem("user_ID")

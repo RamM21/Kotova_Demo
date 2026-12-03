@@ -3,6 +3,7 @@ export default function CalendarGrid({
   shifts,
   setSelectedShift,
 }) {
+  //Tehdään kalenteri näkymään tarvittavat tiedot
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
 
@@ -71,6 +72,7 @@ export default function CalendarGrid({
 
   return (
     <>
+      {/*Lisätään viikon päivät kalenteriin*/}
       <div className="weekdays">
         {weekdays.map((day) => (
           <div
@@ -81,7 +83,7 @@ export default function CalendarGrid({
           </div>
         ))}
       </div>
-
+      {/*Luodaan kalenterimainen grid oikeilla tiedoilla*/}
       <div className="calendar-grid">
         {cells.map((cell, index) => {
           let dayShifts = [];
@@ -99,7 +101,7 @@ export default function CalendarGrid({
                 shift.date === dateString
             );
           }
-
+          //Näytetään päivän vuoron tiedot jos vuoro on lisätty
           return (
             <div
               key={index}

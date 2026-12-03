@@ -7,6 +7,7 @@ import DayDetailsModal from "../components/DayDetailsModal";
 
 import "../styles/admin.css";
 
+//Admin sivu näkee kalenterin tapaisen sivun jossa päivittäiset työvuorot näkyvät
 export default function Admin() {
   const [currentDate, setCurrentDate] = useState(
     new Date()
